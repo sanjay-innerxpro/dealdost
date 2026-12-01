@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <meta name="description" content="Discover thoughtful deals and compare prices across trusted Indian retailers with DealNest." />
+  <title>DealNest — Find the right deal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="sparkle">✳</span> Honest prices. Better picks. Less tab-hopping. <a href="#how-it-works">How DealNest works</a></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="DealNest home"><span class="brand-mark">d<span>+</span></span><span>dealnest</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#deals">Explore</a><a href="#deals" data-category-link="Electronics">Electronics</a><a href="#deals" data-category-link="Home">Home & living</a><a href="#deals" data-category-link="Audio">Audio</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button saved-link" id="savedShortcut" aria-label="Show saved products"><span class="heart-icon">♡</span><span>Saved</span><span class="saved-count" id="savedCount">0</span></button><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE SMARTER WAY TO SHOP</div>
+        <h1>Good finds.<br><span>Better prices.</span></h1>
+        <p>Compare prices across trusted stores and discover deals actually worth your time.</p>
+        <div class="hero-search"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search headphones, coffee makers..." aria-label="Search products" /><kbd>↵</kbd></div>
+        <div class="popular-searches"><span>Popular:</span><button data-search="headphones">headphones</button><button data-search="air fryer">air fryers</button><button data-search="phone">phones</button></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-note note-top"><span class="note-icon">↘</span><span><b>Price checked</b><small>Find the best store</small></span></div>
+        <div class="hero-product"><div class="hero-product-glow"></div><div class="hero-headphones"><div class="hp-band"></div><div class="hp-cup left"></div><div class="hp-cup right"></div><div class="hp-cushion left"></div><div class="hp-cushion right"></div></div><div class="hero-product-label">Soundcore Space One <span>Wireless headphones</span></div></div>
+        <div class="hero-note note-bottom"><span class="deal-badge">−32%</span><span><b>₹6,799</b><small>Lowest of 4 stores</small></span></div>
+        <div class="hero-sticker">A little more<br><b>well found.</b></div>
+      </div>
+      <div class="hero-bottom"><div class="hero-trust"><span class="trust-icon">✓</span> Compare stores in one place</div><div class="hero-trust"><span class="trust-icon">✓</span> Curated, useful picks</div><div class="hero-trust"><span class="trust-icon">✓</span> No sponsored ranking</div><span class="demo-chip">DEMO OFFERS</span></div>
+    </section>
+
+    <section class="category-wrap" aria-label="Shop by category"><div class="section-kicker">A GOOD PLACE TO START</div><div class="category-row" id="categoryRow">
+      <button class="category-card selected" data-category="All"><span class="category-emoji">✦</span><span>Everything</span><small>Curated finds</small></button>
+      <button class="category-card" data-category="Electronics"><span class="category-emoji">⌁</span><span>Electronics</span><small>Smart tech</small></button>
+      <button class="category-card" data-category="Audio"><span class="category-emoji">♫</span><span>Audio</span><small>Listen better</small></button>
+      <button class="category-card" data-category="Home"><span class="category-emoji">⌂</span><span>Home & living</span><small>Everyday ease</small></button>
+      <button class="category-card" data-category="Fashion"><span class="category-emoji">◈</span><span>Fashion</span><small>Wear it well</small></button>
+      <button class="category-card" data-category="Fitness"><span class="category-emoji">↗</span><span>Fitness</span><small>Move more</small></button>
+    </div></section>
+
+    <section class="deals-section" id="deals">
+      <div class="deals-heading"><div><div class="section-kicker">THE GOOD STUFF, RIGHT NOW</div><h2>Worth a closer look <span class="tiny-star">✳</span></h2><p>Handpicked deals from stores you already know.</p></div><button class="clear-filters" id="clearFilters">Reset filters <span>↺</span></button></div>
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Product filters">
+          <div class="filter-head"><h3>Refine your finds</h3><button id="clearFiltersSmall">Clear all</button></div>
+          <div class="filter-group"><div class="filter-label">Category</div><label class="check-row"><input type="checkbox" value="Electronics" class="filter-category"><span>Electronics</span><small>4</small></label><label class="check-row"><input type="checkbox" value="Audio" class="filter-category"><span>Audio</span><small>3</small></label><label class="check-row"><input type="checkbox" value="Home" class="filter-category"><span>Home & living</span><small>2</small></label><label class="check-row"><input type="checkbox" value="Fashion" class="filter-category"><span>Fashion</span><small>2</small></label><label class="check-row"><input type="checkbox" value="Fitness" class="filter-category"><span>Fitness</span><small>1</small></label></div>
+          <div class="filter-group"><div class="filter-label price-label">Price range <span id="priceValue">Any price</span></div><input class="price-slider" type="range" min="1000" max="80000" step="1000" value="80000" id="priceRange"><div class="range-ends"><span>₹1,000</span><span>₹80,000+</span></div></div>
+          <div class="filter-group retailer-group"><div class="filter-label">Store</div><label class="check-row store-row"><input type="checkbox" value="Amazon" class="filter-store"><span class="store-dot amazon-dot"></span>Amazon<small>⌄</small></label><label class="check-row store-row"><input type="checkbox" value="Flipkart" class="filter-store"><span class="store-dot flipkart-dot"></span>Flipkart<small>⌄</small></label><label class="check-row store-row"><input type="checkbox" value="Croma" class="filter-store"><span class="store-dot croma-dot"></span>Croma<small>⌄</small></label></div>
+          <div class="affiliate-note"><span>ⓘ</span><p>Prices shown are sample data for this demo. Always confirm the final price and availability at the store.</p></div>
+        </aside>
+        <div class="product-area">
+          <div class="results-toolbar"><span id="resultsCount">12 finds</span><div class="toolbar-right"><button id="dealsOnly" class="deal-toggle" aria-pressed="false"><span>✳</span> Deals only</button><label class="sort-wrap">Sort by <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="discount">Biggest discount</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label></div></div>
+          <div id="productGrid" class="product-grid" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state" hidden><span>⌕</span><h3>No finds just yet</h3><p>Try changing your search or clearing a filter.</p><button id="emptyReset" class="button-dark">Clear filters</button></div>
+          <div class="load-row"><span>Showing our latest curated picks</span><span class="curated-mark">✳ DealNest picks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-banner" id="how-it-works"><div class="compare-icon">⇄</div><div><div class="section-kicker">SHOP WITH A CLEAR HEAD</div><h2>Two tabs? Make it one.</h2><p>Add up to three products to compare their prices, ratings and standout features side by side.</p></div><button id="compareBannerButton" class="button-dark">Start comparing <span>↗</span></button></section>
+
+    <section class="trust-section"><div class="trust-head"><div class="section-kicker">A MORE THOUGHTFUL WAY TO SHOP</div><h2>Built for the <em>good find.</em></h2></div><div class="trust-grid"><article><span class="trust-number">01</span><h3>Compare with context</h3><p>See retailer prices and product details together, so the right choice is easier to spot.</p></article><article><span class="trust-number">02</span><h3>Curated, not crowded</h3><p>We put useful picks first and give you simple tools to find what fits.</p></article><article><span class="trust-number">03</span><h3>Clear about commissions</h3><p>Some links may earn us a commission. It never changes the price you pay.</p></article></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">d<span>+</span></span><span>dealnest</span></a><span>Find your next good thing.</span><nav><a href="#how-it-works">How it works</a><a href="#disclosure">Affiliate disclosure</a><a href="mailto:hello@dealnest.in">Contact</a></nav><small id="disclosure">Demo experience · Sample prices · Not affiliated with Amazon, Flipkart or listed retailers.</small></footer>
+  <div class="compare-dock" id="compareDock" hidden><div><b id="compareDockTitle">0 items selected</b><span>Compare your shortlist</span></div><div id="compareMiniItems" class="compare-mini-items"></div><button id="openCompare" class="button-dark">Compare now <span>↗</span></button><button id="clearCompare" class="dock-clear" aria-label="Clear comparison">×</button></div>
+  <div id="compareModal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close-modal aria-label="Close comparison">×</button><div class="section-kicker">SIDE BY SIDE</div><h2 id="modalTitle">Find your best fit.</h2><div id="compareTableWrap" class="compare-table-wrap"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/config.php
+/data/products.json
+/data/clicks.csv
+/data/installed.lock
+*.log
