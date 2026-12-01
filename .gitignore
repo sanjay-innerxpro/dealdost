@@ -2,4 +2,7 @@
 /data/products.json
 /data/clicks.csv
 /data/installed.lock
+/data/api-settings.json
+/data/amazon-token.json
+/data/sync-secret
 *.log

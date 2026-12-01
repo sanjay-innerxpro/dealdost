@@ -1,51 +1,34 @@
-# DealNest — Hostinger + Git deployment
+# DealNest — Hostinger affiliate comparison site
 
-This is a self-hosted PHP storefront. It runs on a standard Apache shared-hosting plan and does not need Node, a framework, a cron job, or a database.
+DealNest is a PHP site for listing Amazon India and Flipkart products and comparing their current retailer offers. You add the product page URLs; the site requests product details and prices from the connected affiliate APIs. There are no sample products or manually entered price fields.
 
 ## Requirements
 
-- PHP 8.1 or newer with `json` and `mbstring`
-- Apache hosting with `.htaccess` enabled
-- HTTPS on your domain
-- PHP write access to the `data/` directory
+- PHP 8.1+ with `curl`, `json`, `mbstring`, and `iconv`
+- Apache-compatible hosting with `.htaccess` enabled
+- HTTPS and PHP write access to `data/`
 
-## Put this project in your Git repository
+## Deploy on Hostinger
 
-Create a new, empty GitHub repository for DealNest. Keep it separate from any other website or Laravel application. From this project folder, connect and push it:
+1. In hPanel, open **Websites → Manage site → Advanced → Git** and connect `sanjay-innerxpro/dealdost`, branch `main`.
+2. Set the deployment directory to the document root for `deal.smartsoch.store` (usually `public_html` for the subdomain), then deploy.
+3. Open `https://deal.smartsoch.store/install.php` and create the admin password. Setup creates an empty catalog; it does not publish example products or prices.
+4. Sign in at `https://deal.smartsoch.store/admin.php`.
+5. In **Retailer API settings**, enter the credentials issued by Amazon Creators API and Flipkart Affiliate API, then save them. Keep the secrets in this admin form; they are stored in the server's protected `data/` folder and are not committed to Git.
+6. Add products with the full Amazon India `/dp/ASIN` URL, Flipkart URL containing a `pid`, or both. For a direct comparison of the same product, add its URL from each retailer. DealNest fetches the title, current offer price, image, available product details, and affiliate destination from each API.
+7. Once the first successful lookup is saved, the product can appear publicly. The public catalog hides offers that are out of stock, have no current price, or have not refreshed successfully in the last 24 hours.
+8. Add the scheduled refresh URL shown at the bottom of the admin page to **hPanel → Advanced → Cron Jobs**, set it to run every six hours, and keep that URL private. You can also use **Refresh prices now** in admin.
 
-```sh
-git remote add origin https://github.com/YOUR-USERNAME/dealnest-hostinger.git
-git push -u origin main
-```
+The deployment is code-complete, but the live catalog stays empty until you save your retailer credentials and add product links. Each retailer API only returns offers for products it recognizes from that retailer's own product URL; a single retailer URL cannot guarantee an exact matching SKU at the other store.
 
-Replace `YOUR-USERNAME` with your GitHub username. The Git ignore rules keep the generated admin password, live catalog, and click log out of Git.
+## Affiliate clicks and disclosures
 
-## Deploy from GitHub in Hostinger
+Product buttons pass through `out.php`, which records an aggregate product/store click and redirects to the affiliate URL returned by the retailer API. The site does not collect shopper identities, orders, or commissions. Add any disclosures required by your affiliate agreements and local rules before promotion.
 
-1. In hPanel, open **Websites → Manage site → Advanced → Git**.
-2. Connect GitHub and authorize the new DealNest repository.
-3. Select the `main` branch and set the deployment root to `public_html` (or an empty directory for a subdomain).
-4. Deploy the repository. The project root already contains `index.php` and `.htaccess`.
-5. Open `https://your-domain.example/install.php`, set a strong admin password, and finish setup.
-6. Sign in at `/admin.php`. Edit or delete the demo listings; add current prices and paste each retailer's affiliate URL.
-7. Test search, comparison, and every store button on your domain before sharing it.
+Prices can vary by location and availability. The product page tells shoppers to confirm the final price with the retailer before purchase. DealNest hides stale prices rather than continuing to show them as current.
 
-Hostinger's Git deployment can auto-deploy later pushes to the selected branch. Choose an empty deployment directory or back up the existing files first: deploying a repository can replace files in its target directory. See [Hostinger's Git deployment instructions](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/).
+## Data, credentials, and backups
 
-## How affiliate links work
+The one-time installer creates `config.php`, `data/products.json`, `data/clicks.csv`, and `data/installed.lock`. API credentials, Amazon token cache, and the scheduled-sync key are also kept under `data/`. `.gitignore` excludes these runtime files, and `data/.htaccess` denies direct web access. Keep the generated data folder when deploying code updates; back it up before changing deployment settings. **Download backup** in admin exports the product catalog and affiliate URLs, so keep that file private.
 
-In the admin area, each store offer has its own price and URL. Paste the full tracked URL issued by that retailer's affiliate program. The store button first opens DealNest's `/out.php` endpoint, records the product/store click, then redirects to the URL. If the URL is blank, it goes to a retailer search page and does **not** earn commission.
-
-The starter listings are marked as demo data and use example prices. Replace or remove them before promoting the site. DealNest does not currently sync retailer catalogs or prices automatically; that requires approved affiliate feed/API access and credentials. The click report counts outbound clicks only; it does not report confirmed orders or commissions.
-
-## Installer, data, and backups
-
-The one-time installer writes `config.php`, `data/products.json`, `data/clicks.csv`, and `data/installed.lock`. Keep `data/` writable by PHP. On cPanel, begin with directory permission `755`; follow your host's ownership guidance if setup reports a write error. The installer locks after setup. `config.php` and `data/` are denied by Apache `.htaccess`, and `config.php` also refuses direct execution.
-
-Use **Download backup** in the admin area to save the catalog. Keep the JSON backup private because it contains affiliate URLs. Back up the catalog and click log before updating the code. Avoid committing generated data; `.gitignore` excludes it.
-
-If Hostinger Git deploys to a folder that already contains the live catalog, back up `data/` before redeploying. The PHP package is designed to preserve the untracked data files, but a provider's deployment cleanup behavior may vary.
-
-## Security note for non-Apache hosting
-
-The `.htaccess` protections apply to Apache. If the host uses Nginx without Apache compatibility, add equivalent deny rules for `data/`, `config.php`, `common.php`, and `template.html` before using this package.
+The `main` branch is the source deployed by Hostinger. Push code changes to GitHub and redeploy or let Hostinger's Git deployment auto-deploy. See [Hostinger's Git deployment instructions](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/).

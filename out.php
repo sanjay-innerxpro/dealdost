@@ -6,7 +6,7 @@ require __DIR__ . '/config.php';
 require __DIR__ . '/common.php';
 $id = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_GET['product'] ?? '')));
 $store = (string)($_GET['store'] ?? '');
-$allowedStores = ['Amazon', 'Flipkart', 'Croma'];
+$allowedStores = ['Amazon', 'Flipkart'];
 if (!$id || !in_array($store, $allowedStores, true)) { http_response_code(400); echo 'Invalid product or store.'; exit; }
 $product = null;
 foreach (load_products() as $row) if (($row['id'] ?? '') === $id && !empty($row['active'])) { $product = $row; break; }
